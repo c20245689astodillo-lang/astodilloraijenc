@@ -11,7 +11,7 @@ import heroPortrait from "../../images/raijen-hero.jpg";
     </p>
     <h1 data-intro-title class="hero-title">
       Creative ideas.<br />
-      <span class="hero-title-accent">Built to work.</span>
+      <span class="hero-title-accent">Made useful.</span>
     </h1>
     <p data-intro-copy class="hero-description">
       I turn ideas into polished visuals, responsive websites, and practical systems that make everyday work easier.
@@ -20,36 +20,39 @@ import heroPortrait from "../../images/raijen-hero.jpg";
     <div class="hero-actions">
       <a data-intro-action class="btn-secondary" href="#services">
         Explore services
-        <span aria-hidden="true">&rarr;</span>
+        <span aria-hidden="true">↗</span>
       </a>
       <a class="hero-secondary" href="#contact">Let's talk</a>
     </div>
-
   </div>
 
-  <article class="hero-showcase" aria-label="Portfolio portrait">
+  <article class="hero-showcase" aria-label="Portfolio portrait of Raijen Astodillo">
     <figure class="hero-image-frame">
-      <Image
-        src={heroPortrait}
-        alt="Portrait of a woman wearing sunglasses outdoors"
-        class="hero-feature-image"
-        loading="eager"
-      />
-      <span class="hero-image-label">Meet Raijen</span>
-      <span class="hero-image-count">Portfolio</span>
+      <Image src={heroPortrait} alt="Portrait of Raijen Astodillo wearing sunglasses" class="hero-feature-image" loading="eager" />
+      <span class="hero-image-label">A little about me</span>
     </figure>
-
     <div class="hero-showcase-footer">
       <div>
         <p class="hero-project-kicker">The person behind the work</p>
         <h2>Raijen C. Astodillo</h2>
-        <p class="mt-1 text-sm text-purple-100">System analyst &amp; web developer</p>
+        <p class="hero-role">System analyst &amp; web developer</p>
       </div>
-      <a href="#services" class="hero-showcase-link" aria-label="Explore all services">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
     </div>
   </article>
+
+  <a class="hero-detail-card hero-detail-visuals" href="#services">
+    <span class="hero-detail-index">01 / VISUALS</span>
+    <strong>Thoughtful design, made clear.</strong>
+    <span class="hero-detail-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="hero-detail-card hero-detail-web" href="#services">
+    <span class="hero-detail-index">02 / WEB</span>
+    <strong>Responsive websites that work.</strong>
+    <span class="hero-detail-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="hero-detail-card hero-detail-systems" href="#about">
+    <span class="hero-detail-index">03 / SYSTEMS</span>
+    <strong>Practical tools for everyday work.</strong>
+    <span class="hero-detail-arrow" aria-hidden="true">↗</span>
+  </a>
 </section>
