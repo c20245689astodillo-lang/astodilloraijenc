@@ -5,7 +5,8 @@ import Footer from "../components/Footer.astro";
 
 const name = "Raijen C Astodillo";
 const position = "Web Developer";
-const description = "Portfolio of Raijen C Astodillo, system analyst and web developer.";
+const defaultDescription = "Portfolio of Raijen C Astodillo, system analyst and web developer.";
+const { title = `${name} | ${position}`, description = defaultDescription } = Astro.props;
 ---
 
 <html lang="en" class="dark scroll-smooth">
@@ -16,7 +17,7 @@ const description = "Portfolio of Raijen C Astodillo, system analyst and web dev
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>{name} | {position}</title>
+    <title>{title}</title>
     <script is:inline>
       try {
         const savedTheme = localStorage.getItem("portfolio-theme");
