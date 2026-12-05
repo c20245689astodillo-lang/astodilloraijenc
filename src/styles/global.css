@@ -11,11 +11,13 @@
   margin-top: 1.5rem;
   overflow: hidden;
   padding: clamp(2rem, 6vw, 4.5rem);
-  border: 1px solid var(--line);
+  border: 1px solid #fff;
   border-radius: 2rem;
-  color: var(--ink);
-  background: var(--surface);
-  box-shadow: 0 24px 60px rgb(60 35 86 / 12%);
+  color: #fff;
+  background: var(--purple);
+  box-shadow: none;
+  --ink: #fff;
+  --muted: #fff;
 }
 
 .thanks-copy {
@@ -29,7 +31,7 @@
   align-items: center;
   gap: 0.65rem;
   margin: 0 0 1.4rem;
-  color: var(--purple);
+  color: #fff;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -61,13 +63,13 @@
 }
 
 .thanks-title span {
-  color: var(--purple-deep);
+  color: var(--yellow);
 }
 
 .thanks-description {
   max-width: 34rem;
   margin: 1.4rem 0 0;
-  color: var(--muted);
+  color: #fff;
   font-size: clamp(1rem, 1.7vw, 1.15rem);
   line-height: 1.8;
 }
@@ -97,7 +99,7 @@
 
 .thanks-button:hover {
   transform: translateY(-2px);
-  background: #ffe97a;
+  background: var(--yellow);
 }
 
 .thanks-button span {
@@ -106,19 +108,19 @@
 }
 
 .thanks-link {
-  color: var(--purple);
+  color: #fff;
   font-size: 0.95rem;
   font-weight: 700;
   text-underline-offset: 4px;
 }
 
 .thanks-link:hover {
-  color: var(--purple-deep);
+  color: var(--yellow);
 }
 
 .thanks-footnote {
   margin: 2rem 0 0;
-  color: var(--muted);
+  color: #fff;
   font-size: 0.82rem;
 }
 
@@ -129,16 +131,16 @@
   place-items: center;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid #fff;
   border-radius: 1.6rem;
-  background: var(--surface-soft);
+  background: var(--purple);
 }
 
 .thanks-orbit {
   position: absolute;
   width: min(74%, 18rem);
   aspect-ratio: 1;
-  border: 1px dashed rgb(117 73 159 / 30%);
+  border: 1px dashed #fff;
   border-radius: 50%;
 }
 
@@ -147,7 +149,7 @@
   z-index: 1;
   width: min(57%, 14rem);
   transform: rotate(-5deg);
-  filter: drop-shadow(0 1.2rem 1.4rem rgb(20 4 36 / 32%));
+  filter: none;
 }
 
 .thanks-envelope svg {
@@ -172,7 +174,9 @@
   border-radius: 1rem;
   background: #fff;
   color: var(--purple-deep);
-  box-shadow: 0 12px 30px rgb(20 4 36 / 28%);
+  box-shadow: none;
+  --ink: var(--purple-deep);
+  --muted: var(--purple);
 }
 
 .thanks-inbox-indicator {
@@ -181,7 +185,6 @@
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--yellow);
-  box-shadow: 0 0 0 4px rgb(244 214 77 / 25%);
 }
 
 .thanks-inbox-card p {
@@ -212,7 +215,7 @@
   top: 1.15rem;
   right: 1.25rem;
   margin: 0;
-  color: var(--muted);
+  color: #fff;
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -306,16 +309,16 @@ button:disabled {
 
 :root.dark {
   color-scheme: dark;
-  --canvas: #742889;
-  --surface: #7c2e91;
-  --surface-soft: #67247b;
+  --canvas: #6b247e;
+  --surface: #6b247e;
+  --surface-soft: #6b247e;
   --ink: #fff;
-  --muted: #eee5f7;
-  --line: rgb(255 255 255 / 30%);
-  --purple: #994bb0;
-  --purple-deep: #59236b;
-  --yellow: #f5dc5b;
-  --shadow: 0 18px 48px rgb(45 25 68 / 22%);
+  --muted: #fff;
+  --line: #fff;
+  --purple: #6b247e;
+  --purple-deep: #6b247e;
+  --yellow: #f4d64d;
+  --shadow: none;
 }
 
 body {
@@ -325,6 +328,11 @@ body {
   color: var(--ink);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   transition: background-color 220ms ease, color 220ms ease;
+}
+
+body :where(h1, h2, h3, h4, h5, h6, p, a, label, small, strong, li) {
+  color: var(--ink);
+  transition: color 220ms ease;
 }
 
 .site-shell {
@@ -558,6 +566,8 @@ textarea {
   background: var(--purple);
   color: #fff;
   isolation: isolate;
+  --ink: #fff;
+  --muted: #fff;
 }
 
 .hero-kicker {
@@ -792,6 +802,8 @@ textarea {
   border-color: var(--yellow);
   background: var(--yellow);
   color: var(--purple-deep);
+  --ink: var(--purple-deep);
+  --muted: var(--purple-deep);
 }
 
 .hero-detail-systems .hero-detail-index,
@@ -1035,6 +1047,8 @@ textarea {
   border-radius: 1.7rem;
   background: var(--yellow);
   color: var(--purple-deep);
+  --ink: var(--purple-deep);
+  --muted: var(--purple-deep);
 }
 
 .contact-copy .section-eyebrow {
@@ -1356,25 +1370,36 @@ textarea {
 }
 
 :root.dark :focus-visible {
-  outline-color: #a879d1;
+  outline-color: var(--yellow);
 }
 
 :root.dark .hero-showcase {
-  background: var(--surface);
-  --ink: #fbf8ff;
-  --muted: #c5b9ce;
+  border-color: var(--yellow);
+  background: var(--purple);
+  --ink: #fff;
+  --muted: #fff;
 }
 
 :root.dark .hero-copy {
-  background: linear-gradient(140deg, var(--purple), var(--purple-deep) 76%);
+  background: var(--yellow);
+  --ink: var(--purple-deep);
+  --muted: var(--purple-deep);
 }
 
 :root.dark .hero-kicker {
-  color: #e7d9f4;
+  color: var(--purple-deep);
+}
+
+:root.dark .hero-title {
+  color: #fff;
+}
+
+:root.dark .hero-title-accent {
+  color: var(--purple-deep);
 }
 
 :root.dark .hero-description {
-  color: #e6d9ef;
+  color: var(--purple-deep);
 }
 
 :root.dark .hero-detail-arrow {
@@ -1385,54 +1410,91 @@ textarea {
   color: var(--yellow);
 }
 
-:root.dark .hero-detail-systems {
+:root.dark .hero-image-label {
+  background: var(--purple);
+  color: #fff;
+}
+
+:root.dark .section-eyebrow {
+  background: var(--yellow);
   color: var(--purple-deep);
 }
 
+:root.dark .hero-detail-systems {
+  border-color: var(--yellow);
+  background: var(--purple);
+  color: #fff;
+  --ink: #fff;
+  --muted: #fff;
+}
+
+:root.dark .hero-detail-visuals {
+  border-color: var(--yellow);
+  background: var(--purple);
+  color: #fff;
+  --ink: #fff;
+  --muted: #fff;
+}
+
+:root.dark .hero-detail-visuals .hero-detail-index,
+:root.dark .hero-detail-visuals .hero-detail-arrow,
 :root.dark .hero-detail-systems .hero-detail-index,
 :root.dark .hero-detail-systems .hero-detail-arrow {
-  color: var(--purple-deep);
+  color: var(--yellow);
 }
 
 :root.dark .btn-secondary {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: #fff;
+}
+
+:root.dark .hero-secondary {
   color: var(--purple-deep);
 }
 
 :root.dark .hero-detail-web {
-  background: var(--purple);
-  border-color: var(--purple);
-  color: #fbf8ff;
-  --ink: #fbf8ff;
-  --muted: #c5b9ce;
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--purple-deep);
+  --ink: var(--purple-deep);
+  --muted: var(--purple-deep);
 }
 
 :root.dark .hero-detail-web .hero-detail-index {
-  color: var(--yellow);
+  color: var(--purple-deep);
 }
 
 :root.dark .hero-detail-web .hero-detail-arrow {
-  color: var(--yellow);
+  color: var(--purple-deep);
 }
 
 :root.dark .about-card-main {
   background: var(--surface);
-  --ink: #fbf8ff;
-  --muted: #c5b9ce;
+  --ink: #fff;
+  --muted: #fff;
+}
+
+:root.dark .about-card-main .section-eyebrow {
+  background: var(--yellow);
+  color: var(--purple-deep);
 }
 
 :root.dark .about-card-note {
-  border-color: var(--purple);
-  background: var(--surface-soft);
-  --ink: #fbf8ff;
-  --muted: #c5b9ce;
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--purple-deep);
+  --ink: var(--purple-deep);
+  --muted: var(--purple-deep);
 }
 
 :root.dark .about-note-label {
-  color: var(--muted);
+  color: var(--purple-deep);
 }
 
+:root.dark .about-card-note h3,
 :root.dark .about-card-note > p:last-child {
-  color: var(--muted);
+  color: var(--purple-deep);
 }
 
 :root.dark .services-header .section-title {
@@ -1443,8 +1505,53 @@ textarea {
   color: var(--muted);
 }
 
-:root.dark .contact-copy > p:last-child {
+:root.dark .service-card:nth-child(odd) {
+  border: 1px solid var(--yellow);
+  background: var(--purple);
+  color: #fff;
+  --ink: #fff;
+  --muted: #fff;
+}
+
+:root.dark .service-card:nth-child(odd) .service-art {
+  background: var(--purple);
+}
+
+:root.dark .service-card:nth-child(even) {
+  border-color: var(--yellow);
+  background: var(--yellow);
   color: var(--purple-deep);
+  --ink: var(--purple-deep);
+  --muted: var(--purple-deep);
+}
+
+:root.dark .service-card:nth-child(even) .service-art {
+  background: var(--yellow);
+}
+
+:root.dark .contact-copy {
+  border: 1px solid var(--yellow);
+  background: var(--purple);
+  color: #fff;
+  --ink: #fff;
+  --muted: #fff;
+}
+
+:root.dark .contact-copy .section-eyebrow {
+  background: var(--yellow);
+  color: var(--purple-deep);
+}
+
+:root.dark .contact-copy .section-title,
+:root.dark .contact-copy > p:last-child {
+  color: #fff;
+}
+
+:root.dark .contact-section {
+  --canvas: #6b247e;
+  --purple: #6b247e;
+  --purple-deep: #6b247e;
+  --yellow: #f4d64d;
 }
 
 :root.dark .service-index {
@@ -1452,29 +1559,42 @@ textarea {
 }
 
 :root.dark .service-card:nth-child(odd) .service-index {
-  background: var(--purple);
-  color: #fff;
-}
-
-:root.dark .service-card:nth-child(even) .service-index {
   background: var(--yellow);
   color: var(--purple-deep);
 }
 
-:root.dark .contact-form-panel {
+:root.dark .service-card:nth-child(even) .service-index {
   background: var(--purple);
+  color: var(--yellow);
+}
+
+:root.dark .contact-form-panel {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--purple-deep);
+  --ink: var(--purple-deep);
+  --muted: var(--purple-deep);
+}
+
+:root.dark .contact-form-panel .btn-secondary {
   border-color: var(--purple);
-  --ink: #fbf8ff;
-  --muted: #c5b9ce;
+  background: var(--purple);
+  color: #fff;
 }
 
 :root.dark .contact-input {
-  background: var(--canvas);
-  color: var(--ink);
+  border-color: #fff;
+  background: var(--purple);
+  color: #fff;
 }
 
 :root.dark .contact-input::placeholder {
-  color: var(--muted);
+  color: #fff;
+}
+
+:root.dark .contact-input:focus {
+  border-color: var(--purple-deep);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple-deep) 22%, transparent);
 }
 
 :root.dark .site-footer {
@@ -1491,71 +1611,82 @@ textarea {
 }
 
 :root.dark .thanks-page {
-  background:
-    radial-gradient(ellipse at 88% 12%, rgb(245 220 91 / 20%), transparent 38%),
-    linear-gradient(135deg, var(--purple-deep), var(--purple) 58%, var(--purple-deep));
-  color: var(--ink);
+  --purple: #6b247e;
+  --purple-deep: #6b247e;
+  --yellow: #f4d64d;
+  border-color: var(--purple);
+  background: #fff;
+  color: var(--purple);
+  box-shadow: none;
+  --ink: var(--purple);
+  --muted: var(--purple);
 }
 
 :root.dark .thanks-eyebrow {
-  color: #fef08a;
+  color: var(--purple);
 }
 
 :root.dark .thanks-check {
-  background: #fde047;
+  background: var(--yellow);
   color: var(--purple-deep);
 }
 
 :root.dark .thanks-title span {
-  color: #fde047;
+  color: var(--yellow);
 }
 
 :root.dark .thanks-description {
-  color: #e9d5ff;
+  color: var(--purple);
 }
 
 :root.dark .thanks-button {
-  border-color: #fde047;
-  background: #fde047;
+  border-color: var(--yellow);
+  background: var(--yellow);
   color: var(--purple-deep);
 }
 
 :root.dark .thanks-button:hover {
-  background: #fef08a;
+  background: var(--yellow);
 }
 
 :root.dark .thanks-link {
-  color: #f3e8ff;
+  color: var(--purple);
 }
 
 :root.dark .thanks-link:hover {
-  color: #fde047;
+  color: var(--yellow);
 }
 
 :root.dark .thanks-footnote {
-  color: #d8b4fe;
+  color: var(--purple);
 }
 
 :root.dark .thanks-art {
-  background: rgb(255 255 255 / 4%);
+  background: #fff;
+  border-color: var(--purple);
 }
 
 :root.dark .thanks-orbit {
-  border-color: rgb(233 213 255 / 28%);
+  border-color: var(--purple);
+}
+
+:root.dark .thanks-envelope {
+  filter: none;
 }
 
 :root.dark .thanks-inbox-card {
-  border-color: #f3e8ff;
+  border-color: var(--purple);
   color: var(--purple-deep);
+  box-shadow: none;
 }
 
 :root.dark .thanks-inbox-indicator {
   background: var(--yellow);
-  box-shadow: 0 0 0 4px rgb(245 220 91 / 25%);
+  box-shadow: none;
 }
 
 :root.dark .thanks-inbox-card div > span {
-  color: #735c82;
+  color: var(--purple-deep);
 }
 
 :root.dark .thanks-inbox-card > svg {
@@ -1563,13 +1694,13 @@ textarea {
 }
 
 :root.dark .thanks-art-caption {
-  color: #e9d5ff;
+  color: var(--purple);
 }
 
 :root.dark .thanks-spark-one {
-  background: #fde047;
+  background: var(--yellow);
 }
 
 :root.dark .thanks-spark-two {
-  background: #c084fc;
+  background: var(--purple);
 }
