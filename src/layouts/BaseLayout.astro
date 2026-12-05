@@ -20,7 +20,9 @@ const { title = `${name} | ${position}`, description = defaultDescription } = As
     <script is:inline>
       try {
         const savedTheme = localStorage.getItem("portfolio-theme");
-        document.documentElement.classList.toggle("dark", savedTheme === "dark");
+        const isDark = savedTheme === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        document.querySelector('link[rel="icon"]')?.setAttribute("href", isDark ? "/favicon-dark.svg" : "/favicon.svg");
       } catch {
         document.documentElement.classList.remove("dark");
       }

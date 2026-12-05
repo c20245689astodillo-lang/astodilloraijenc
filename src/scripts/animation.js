@@ -6,6 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const replayButton = document.querySelector("#replayTimeline");
 const themeButton = document.querySelector("#toggledark");
+const siteHeader = document.querySelector(".site-header");
 
 let introTimeline;
 
@@ -19,6 +20,15 @@ function updateThemeButton() {
 
 updateThemeButton();
 
+if (siteHeader) {
+  ScrollTrigger.create({
+    trigger: document.documentElement,
+    start: "top -1px",
+    end: "max",
+    toggleClass: { targets: siteHeader, className: "is-scrolled" },
+  });
+}
+
 if (replayButton) {
   replayButton.hidden = reduceMotion.matches;
   reduceMotion.addEventListener("change", (event) => {
@@ -28,6 +38,7 @@ if (replayButton) {
 
 themeButton?.addEventListener("click", () => {
   const isDark = document.documentElement.classList.toggle("dark");
+  document.querySelector('link[rel="icon"]')?.setAttribute("href", isDark ? "/favicon-dark.svg" : "/favicon.svg");
 
   try {
     localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
@@ -46,7 +57,7 @@ const motion = gsap.matchMedia();
 
 motion.add("(prefers-reduced-motion: no-preference)", () => {
   const introElements = gsap.utils.toArray(
-    "[data-intro-eyebrow], [data-intro-title], [data-intro-copy], [data-intro-action], nav a",
+    "[data-intro-eyebrow], [data-intro-title], [data-intro-copy], [data-intro-action], [data-intro-showcase], .hero-feature-image, nav a",
   );
 
   introTimeline = gsap.timeline({
@@ -55,6 +66,8 @@ motion.add("(prefers-reduced-motion: no-preference)", () => {
   });
 
   introTimeline
+    .fromTo("[data-intro-showcase]", { y: 24, scale: 0.97, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 1.1, ease: "power3.out", immediateRender: false }, 0.15)
+    .fromTo(".hero-feature-image", { scale: 1.06 }, { scale: 1, duration: 1.25, ease: "power2.out", immediateRender: false }, 0.15)
     .fromTo("nav a", { y: -12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.45, duration: 1.35, immediateRender: false })
     .fromTo("[data-intro-eyebrow]", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, immediateRender: false }, "-=0.2")
     .fromTo("[data-intro-title]", { y: -35, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: "power3.out", immediateRender: false }, "-=0.15")
