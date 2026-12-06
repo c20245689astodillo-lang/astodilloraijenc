@@ -136,14 +136,6 @@
   background: var(--purple);
 }
 
-.thanks-orbit {
-  position: absolute;
-  width: min(74%, 18rem);
-  aspect-ratio: 1;
-  border: 1px dashed #fff;
-  border-radius: 50%;
-}
-
 .thanks-envelope {
   position: relative;
   z-index: 1;
@@ -1663,10 +1655,6 @@ textarea {
 
 :root.dark .thanks-art {
   background: #fff;
-  border-color: var(--purple);
-}
-
-:root.dark .thanks-orbit {
   border-color: var(--purple);
 }
 
